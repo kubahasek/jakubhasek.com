@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocale } from "@/components/locale-provider";
 import { useLocation } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export function Projects() {
   const { t } = useLocale();
@@ -49,7 +49,7 @@ export function Projects() {
                 <div><dt>{t("Built for", "Pro koho")}</dt><dd>{t("Personal use", "Vlastní potřebu")}</dd></div>
               </dl>
               <p className="project-note">{t("I develop it around what I need day to day. A place to connect personal finance with life management.", "Aplikaci rozvíjím podle toho, co sám potřebuji. Propojuji v ní osobní finance s každodenním přehledem.")}</p>
-              <a className="text-link" href="mailto:me@jakubhasek.com?subject=LifeOS">{t("Ask me about LifeOS", "Zeptat se na LifeOS")}<ArrowUpRight size={20} aria-hidden="true" /></a>
+              <a className="text-link" href="/projects/lifeos">{t("See how LifeOS works", "Prohlédnout LifeOS")}<ArrowRight size={20} aria-hidden="true" /></a>
             </article>
           ) : (
             <article key="audiorouter" aria-labelledby="audiorouter-title" className="project-story">
@@ -65,7 +65,7 @@ export function Projects() {
           )}
         </div>
       </div>
-      <noscript><p>{t("LifeOS is my own personal finance and life management app, designed and built for my own daily use.", "LifeOS je moje vlastní aplikace pro osobní finance a každodenní přehled. Navrhuji a vyvíjím ji pro vlastní potřebu.")}</p><p>{t("Audio Router is my own Mac app for mixing and routing sound.", "Audio Router je moje vlastní aplikace pro Mac na míchání a směrování zvuku.")}</p></noscript>
+      <noscript><p>{t("LifeOS is my own personal finance and life management app, designed and built for my own daily use.", "LifeOS je moje vlastní aplikace pro osobní finance a každodenní přehled. Navrhuji a vyvíjím ji pro vlastní potřebu.")} <a href="/projects/lifeos">{t("See how LifeOS works", "Prohlédnout LifeOS")}</a></p><p>{t("Audio Router is my own Mac app for mixing and routing sound.", "Audio Router je moje vlastní aplikace pro Mac na míchání a směrování zvuku.")}</p></noscript>
     </section>
   );
 }

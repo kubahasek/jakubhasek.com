@@ -1,0 +1,61 @@
+.topbar .case-back { gap: 10px; }
+
+/* The first screenshot sits half on the hero color, half on the page. */
+.case-hero { padding: 40px var(--gutter) 0; color: var(--hero-ink); background: linear-gradient(var(--hero-ground) calc(100% - 22vw), var(--background) 0); }
+.case-heading { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; margin-bottom: 48px; }
+.case-heading h1 { margin: 0; font-size: clamp(80px, 15.1vw, 280px); font-weight: 800; line-height: 1; letter-spacing: -.065em; }
+.case-heading p { max-width: 24ch; margin: 0 0 2.2vw; font-size: var(--step-lead); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; text-wrap: balance; }
+.case-hero figure { margin: 0; }
+.case-hero figcaption { margin-top: 16px; color: var(--muted-foreground); font-size: var(--step-small); }
+
+.case-shot { overflow: hidden; outline: 1px solid var(--border); }
+.case-shot img { display: block; width: 100%; height: auto; }
+.case-shot .case-shot-dark, .dark .case-shot .case-shot-light { display: none; }
+.dark .case-shot .case-shot-dark { display: block; }
+
+.case-intro { display: grid; grid-template-columns: 1fr 1.85fr; gap: 8vw; padding: 120px var(--gutter); }
+.case-intro dl { display: grid; gap: 28px; align-content: start; margin: 0; font-size: var(--step-small); }
+.case-intro p { max-width: 60ch; margin: 0; }
+.case-intro .case-statement { max-width: 32ch; margin-bottom: 32px; font-size: var(--step-lead); line-height: 1.35; letter-spacing: -.025em; }
+
+.case-feature { display: grid; grid-template-columns: 1fr 1.85fr; gap: 5vw; align-items: center; padding: 100px var(--gutter); background: var(--muted); }
+.case-feature-flip { grid-template-columns: 1.5fr 1fr; background: var(--background); }
+.case-feature-flip .case-feature-copy { order: 1; }
+.case-feature h2, .case-details h2 { margin: 0; font-size: clamp(32px, 3.4vw, 52px); font-weight: 800; letter-spacing: -.045em; line-height: 1.05; }
+.case-feature p { max-width: 40ch; margin: 28px 0 0; }
+
+.case-details { padding: 100px var(--gutter) 120px; background: var(--muted); }
+.case-details dl { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 8vw; margin: 56px 0 0; }
+.case-details dt { color: var(--foreground); font-size: var(--step-lead); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.case-details dd { max-width: 48ch; margin-top: 12px; }
+
+.case-end { padding: 100px var(--gutter) 60px; color: var(--footer-ink); background: var(--footer-ground); }
+.case-end p { max-width: 38ch; margin: 0; }
+.case-end-link { display: flex; align-items: center; gap: .2em; width: fit-content; margin: 24px 0 64px; font-size: clamp(40px, 6.7vw, 112px); font-weight: 600; letter-spacing: -.055em; line-height: 1.1; }
+.case-end-link svg { width: .8em; height: .8em; }
+.case-end-link:hover { text-decoration: underline; text-decoration-thickness: .04em; text-underline-offset: .12em; }
+
+@media (max-width: 1024px) {
+  .case-feature, .case-feature-flip { grid-template-columns: 1fr; gap: 40px; }
+  .case-feature-flip .case-feature-copy { order: 0; }
+}
+@media (max-width: 639px) {
+  .case-hero { padding: 20px 0 0; background: linear-gradient(var(--hero-ground) calc(100% - 220px), var(--background) 0); }
+  .case-heading { grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px; padding-inline: var(--gutter); }
+  .case-heading h1 { font-size: 29vw; }
+  .case-heading p { max-width: none; margin: 0; font-size: 21px; }
+  .case-hero figcaption { padding-inline: var(--gutter); }
+  /* The app is dense: keep it readable at a fixed size and let the right side run off the screen. */
+  .case-shot img { width: auto; max-width: none; height: 400px; }
+  .case-hero .case-shot { margin-left: var(--gutter); }
+  /* The part the text talks about is on the right here, so the left side runs off instead. */
+  .case-feature > .case-shot-ledger { display: flex; justify-content: flex-end; margin-left: calc(var(--gutter) * -1); }
+  .case-shot-palette img { width: 100%; height: auto; }
+  .case-intro { grid-template-columns: 1fr; gap: 40px; padding-block: 64px; }
+  .case-intro > dl { order: 1; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .case-intro dl > div:last-child { grid-column: 1 / -1; }
+  .case-feature, .case-details { padding-block: 64px; }
+  .case-details dl { grid-template-columns: 1fr; gap: 32px; margin-top: 36px; }
+  .case-end { padding-block: 64px 32px; }
+  .case-end-link { margin-bottom: 40px; }
+}
