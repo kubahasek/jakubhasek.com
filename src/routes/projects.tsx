@@ -14,8 +14,8 @@ export const Route = createFileRoute("/projects")({
         name: "description",
         content:
           match.context.locale === "cs"
-            ? "Na čem pracuji: vývoj webových aplikací v AKIP Solutions a vlastní aplikace LifeOS pro přehled o financích a běžném životě."
-            : "Jakub Hašek’s full-stack work with AKIP Solutions and LifeOS, a solo project for personal finance and life management.",
+            ? "Na čem pracuji: vývoj webových aplikací v AKIP Solutions, LifeOS pro přehled o financích a Audio Router pro míchání zvuku na Macu."
+            : "Jakub Hašek’s full-stack work with AKIP Solutions, plus two solo projects: LifeOS for personal finance and Audio Router for mixing sound on a Mac.",
       },
     ],
   }),
