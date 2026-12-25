@@ -16,6 +16,7 @@ import { Route as CvRouteImport } from './routes/cv'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as ProjectsAudioRouterRouteImport } from './routes/projects_.audio-router'
 import { Route as ProjectsLifeosRouteImport } from './routes/projects_.lifeos'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +54,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsAudioRouterRoute = ProjectsAudioRouterRouteImport.update({
+  id: '/projects_/audio-router',
+  path: '/projects/audio-router',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsLifeosRoute = ProjectsLifeosRouteImport.update({
   id: '/projects_/lifeos',
   path: '/projects/lifeos',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/cv': typeof CvRoute
   '/projects': typeof ProjectsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/projects/audio-router': typeof ProjectsAudioRouterRoute
   '/projects/lifeos': typeof ProjectsLifeosRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/cv': typeof CvRoute
   '/projects': typeof ProjectsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/projects/audio-router': typeof ProjectsAudioRouterRoute
   '/projects/lifeos': typeof ProjectsLifeosRoute
   '/blog': typeof BlogIndexRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/cv': typeof CvRoute
   '/projects': typeof ProjectsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/projects_/audio-router': typeof ProjectsAudioRouterRoute
   '/projects_/lifeos': typeof ProjectsLifeosRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/cv'
     | '/projects'
     | '/blog/$slug'
+    | '/projects/audio-router'
     | '/projects/lifeos'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/cv'
     | '/projects'
     | '/blog/$slug'
+    | '/projects/audio-router'
     | '/projects/lifeos'
     | '/blog'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/cv'
     | '/projects'
     | '/blog/$slug'
+    | '/projects_/audio-router'
     | '/projects_/lifeos'
     | '/blog/'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   CvRoute: typeof CvRoute
   ProjectsRoute: typeof ProjectsRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  ProjectsAudioRouterRoute: typeof ProjectsAudioRouterRoute
   ProjectsLifeosRoute: typeof ProjectsLifeosRoute
   BlogIndexRoute: typeof BlogIndexRoute
 }
@@ -185,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects_/audio-router': {
+      id: '/projects_/audio-router'
+      path: '/projects/audio-router'
+      fullPath: '/projects/audio-router'
+      preLoaderRoute: typeof ProjectsAudioRouterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects_/lifeos': {
       id: '/projects_/lifeos'
       path: '/projects/lifeos'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   CvRoute: CvRoute,
   ProjectsRoute: ProjectsRoute,
   BlogSlugRoute: BlogSlugRoute,
+  ProjectsAudioRouterRoute: ProjectsAudioRouterRoute,
   ProjectsLifeosRoute: ProjectsLifeosRoute,
   BlogIndexRoute: BlogIndexRoute,
 }

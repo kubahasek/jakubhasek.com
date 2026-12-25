@@ -60,12 +60,12 @@ export function Projects() {
                 <div><dt>{t("Built with", "Postaveno na")}</dt><dd>{t("Swift & Core Audio", "Swift a Core Audio")}</dd></div>
               </dl>
               <p className="project-note">{t("I started it as a modern replacement for LadioCast. It has faders and meters, a patch bay, its own virtual microphones and saved setups for different devices.", "Začal jsem ji jako modernější náhradu za LadioCast. Má tahy hlasitosti a ukazatele úrovně, propojovací panel, vlastní virtuální mikrofony a uložená nastavení pro různé sestavy zařízení.")}</p>
-              <a className="text-link" href="mailto:me@jakubhasek.com?subject=Audio%20Router">{t("Ask me about Audio Router", "Zeptat se na Audio Router")}<ArrowUpRight size={20} aria-hidden="true" /></a>
+              <a className="text-link" href="/projects/audio-router">{t("See how Audio Router works", "Prohlédnout Audio Router")}<ArrowRight size={20} aria-hidden="true" /></a>
             </article>
           )}
         </div>
       </div>
-      <noscript><p>{t("LifeOS is my own personal finance and life management app, designed and built for my own daily use.", "LifeOS je moje vlastní aplikace pro osobní finance a každodenní přehled. Navrhuji a vyvíjím ji pro vlastní potřebu.")} <a href="/projects/lifeos">{t("See how LifeOS works", "Prohlédnout LifeOS")}</a></p><p>{t("Audio Router is my own Mac app for mixing and routing sound.", "Audio Router je moje vlastní aplikace pro Mac na míchání a směrování zvuku.")}</p></noscript>
+      <noscript><p>{t("LifeOS is my own personal finance and life management app, designed and built for my own daily use.", "LifeOS je moje vlastní aplikace pro osobní finance a každodenní přehled. Navrhuji a vyvíjím ji pro vlastní potřebu.")} <a href="/projects/lifeos">{t("See how LifeOS works", "Prohlédnout LifeOS")}</a></p><p>{t("Audio Router is my own Mac app for mixing and routing sound.", "Audio Router je moje vlastní aplikace pro Mac na míchání a směrování zvuku.")} <a href="/projects/audio-router">{t("See how Audio Router works", "Prohlédnout Audio Router")}</a></p></noscript>
     </section>
   );
 }

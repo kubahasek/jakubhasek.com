@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, Moon, Sun } from "lucide-react";
-import { LanguageSwitcher, useLocale } from "@/components/locale-provider";
-import { useTheme } from "@/components/theme-provider";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { useLocale } from "@/components/locale-provider";
+import { CaseHeader } from "@/components/case-header";
 import "@/case-study.css";
 
 export const Route = createFileRoute("/projects_/lifeos")({
@@ -33,24 +33,11 @@ function Shot({ name, width, height, alt }: { name: string; width: number; heigh
 
 function LifeOSPage() {
   const { t } = useLocale();
-  const { theme, toggleTheme } = useTheme();
 
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main-content">{t("Skip to content", "Přejít na obsah")}</a>
-      <header className="topbar">
-        <a className="brand" href="/" aria-label={t("Home", "Úvod")}>jh.</a>
-        <nav aria-label={t("Main navigation", "Hlavní navigace")}>
-          <a className="case-back" href="/#work"><ArrowLeft size={18} aria-hidden="true" />{t("All projects", "Všechny projekty")}</a>
-        </nav>
-        <div className="topbar-actions">
-          <LanguageSwitcher />
-          <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={t("Dark mode", "Tmavý režim")} aria-pressed={theme === "dark"}>
-            <Moon className="theme-icon-moon" size={20} aria-hidden="true" />
-            <Sun className="theme-icon-sun" size={20} aria-hidden="true" />
-          </button>
-        </div>
-      </header>
+      <CaseHeader />
 
       <main id="main-content">
         <section className="case-hero" aria-labelledby="case-title">

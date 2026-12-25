@@ -70,7 +70,7 @@ function RootComponent() {
 function SecondaryLanguageSwitcher() {
   const pathname = useLocation({ select: (location) => location.pathname });
   // These pages have their own header control; other routes share a compact fixed control.
-  if (["/", "/cv", "/projects/lifeos"].includes(pathname)) return null;
+  if (["/", "/cv", "/projects/lifeos", "/projects/audio-router"].includes(pathname)) return null;
   return (
     <div className="secondary-language-switcher">
       <LanguageSwitcher />
